@@ -14,7 +14,6 @@ class ChatProvider extends ChangeNotifier {
   Future<void> sendMessage(String text) async {
     if (text.trim().isEmpty) return;
 
-    // Add user message
     final userMsg = Message(
       text: text.trim(),
       isUser: true,
@@ -27,17 +26,15 @@ class ChatProvider extends ChangeNotifier {
     try {
       final aiResponse = await _apiService.sendMessage(text);
 
-      // Add empty AI message first
       final aiMsg = Message(text: "", isUser: false, timestamp: DateTime.now());
-      final key = await _box.add(aiMsg); // ✅ key returned by Hive
+      final key = await _box.add(aiMsg);
       notifyListeners();
 
-      // Stream response character by character
       String currentText = "";
       for (int i = 0; i < aiResponse.length; i++) {
         await Future.delayed(const Duration(milliseconds: 30));
         currentText += aiResponse[i];
-        _box.put(key, Message( // ✅ use put(key, value)
+        _box.put(key, Message( 
           text: currentText,
           isUser: false,
           timestamp: DateTime.now(),
@@ -56,7 +53,6 @@ class ChatProvider extends ChangeNotifier {
     }
   }
 
-  // 🔹 Clear chat history with confirmation
   Future<void> clearMessages(BuildContext context) async {
     final shouldClear = await showDialog<bool>(
       context: context,
