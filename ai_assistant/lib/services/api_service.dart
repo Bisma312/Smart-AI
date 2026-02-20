@@ -2,16 +2,18 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 class ApiService {
-  final String apiKey = "AIzaSyB9Fc_nslqben-Iw3sAS-iiuGZnriMILBQ";
+  static const String apiKey = "AIzaSyA1iV_hqgqSXlli0fMZY8IxykJVRG8M-IU";
   final String baseUrl = "https://generativelanguage.googleapis.com/v1/models";
 
+
   Future<String> sendMessage(String prompt) async {
-    // Use a model that your key supports
     final url = Uri.parse("$baseUrl/gemini-2.5-flash:generateContent?key=$apiKey");
 
     final response = await http.post(
       url,
-      headers: {"Content-Type": "application/json"},
+      headers: {
+        "Content-Type": "application/json",
+      },
       body: jsonEncode({
         "contents": [
           {

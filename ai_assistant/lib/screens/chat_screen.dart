@@ -16,11 +16,24 @@ class ChatScreen extends StatefulWidget {
 class _ChatScreenState extends State<ChatScreen> {
   final TextEditingController _controller = TextEditingController();
   final ScrollController _scrollController = ScrollController();
+  bool _isButtonEnabled = false; 
+
+  @override
+  void initState() {
+    super.initState();
+    
+    _controller.addListener(() {
+      setState(() {
+        _isButtonEnabled = _controller.text.trim().isNotEmpty;
+      });
+    });
+  }
 
   void _sendMessage(ChatProvider provider) {
-    if (_controller.text.trim().isEmpty) return;
+    if (_controller.text.trim().isEmpty) return; 
     provider.sendMessage(_controller.text.trim());
     _controller.clear();
+    setState(() => _isButtonEnabled = false); 
 
     Future.delayed(const Duration(milliseconds: 300), () {
       if (_scrollController.hasClients) {
@@ -35,10 +48,9 @@ class _ChatScreenState extends State<ChatScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text("AI Assistant 👩🏻‍💻",
-        style: TextStyle(
-          fontStyle: FontStyle.italic,
-        ),
+        title: const Text(
+          "AI Assistant 👩🏻‍💻",
+          style: TextStyle(fontStyle: FontStyle.italic),
         ),
         actions: [
           IconButton(
@@ -84,7 +96,9 @@ class _ChatScreenState extends State<ChatScreen> {
                 ),
                 IconButton(
                   icon: const Icon(Icons.send),
-                  onPressed: () => _sendMessage(provider),
+                  onPressed: _isButtonEnabled
+                      ? () => _sendMessage(provider)
+                      : null, 
                 ),
               ],
             ),
