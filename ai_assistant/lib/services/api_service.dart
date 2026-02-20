@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 class ApiService {
-  static const String apiKey = "AIzaSyA1iV_hqgqSXlli0fMZY8IxykJVRG8M-IU";
+  static const String apiKey = "AIzaSyAw1kJH3RKk9HipIjzlqZoNEhGzC7gSRYA";
   final String baseUrl = "https://generativelanguage.googleapis.com/v1/models";
 
   Future<String> sendMessage(String prompt) async {
