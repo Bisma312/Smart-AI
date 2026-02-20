@@ -8,7 +8,7 @@ import '../widgets/typing_indicator.dart';
 class ChatScreen extends StatefulWidget {
   final VoidCallback toggleTheme;
   const ChatScreen({Key? key, required this.toggleTheme}) : super(key: key);
-
+  
   @override
   State<ChatScreen> createState() => _ChatScreenState();
 }
@@ -16,12 +16,11 @@ class ChatScreen extends StatefulWidget {
 class _ChatScreenState extends State<ChatScreen> {
   final TextEditingController _controller = TextEditingController();
   final ScrollController _scrollController = ScrollController();
-  bool _isButtonEnabled = false; 
+  bool _isButtonEnabled = false;
 
   @override
   void initState() {
     super.initState();
-    
     _controller.addListener(() {
       setState(() {
         _isButtonEnabled = _controller.text.trim().isNotEmpty;
@@ -30,11 +29,11 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   void _sendMessage(ChatProvider provider) {
-    if (_controller.text.trim().isEmpty) return; 
+    if (_controller.text.trim().isEmpty) return;
     provider.sendMessage(_controller.text.trim());
     _controller.clear();
-    setState(() => _isButtonEnabled = false); 
-
+    setState(() => _isButtonEnabled = false);
+    
     Future.delayed(const Duration(milliseconds: 300), () {
       if (_scrollController.hasClients) {
         _scrollController.jumpTo(_scrollController.position.maxScrollExtent);
@@ -45,11 +44,10 @@ class _ChatScreenState extends State<ChatScreen> {
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<ChatProvider>(context);
-
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          "AI Assistant 👩🏻‍💻",
+          "AI Assistant",
           style: TextStyle(fontStyle: FontStyle.italic),
         ),
         actions: [
@@ -75,9 +73,7 @@ class _ChatScreenState extends State<ChatScreen> {
                   return const TypingIndicator();
                 }
                 final msg = provider.messages[index];
-                return msg.isUser
-                    ? MessageBubble(text: msg.text, isUser: true)
-                    : MarkdownMessage(text: msg.text, isUser: false);
+                return msg.isUser ? MessageBubble(text: msg.text, isUser: true) : MarkdownMessage(text: msg.text, isUser: false);
               },
             ),
           ),
@@ -96,9 +92,7 @@ class _ChatScreenState extends State<ChatScreen> {
                 ),
                 IconButton(
                   icon: const Icon(Icons.send),
-                  onPressed: _isButtonEnabled
-                      ? () => _sendMessage(provider)
-                      : null, 
+                  onPressed: _isButtonEnabled ? () => _sendMessage(provider) : null,
                 ),
               ],
             ),

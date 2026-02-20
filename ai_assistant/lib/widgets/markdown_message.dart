@@ -4,9 +4,8 @@ import 'package:flutter_markdown/flutter_markdown.dart';
 class MarkdownMessage extends StatelessWidget {
   final String text;
   final bool isUser;
-
-  const MarkdownMessage({required this.text, required this.isUser, Key? key})
-      : super(key: key);
+  
+  const MarkdownMessage({required this.text, required this.isUser, Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

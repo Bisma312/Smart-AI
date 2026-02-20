@@ -13,7 +13,6 @@ class ChatProvider extends ChangeNotifier {
 
   Future<void> sendMessage(String text) async {
     if (text.trim().isEmpty) return;
-
     final userMsg = Message(
       text: text.trim(),
       isUser: true,
@@ -25,16 +24,15 @@ class ChatProvider extends ChangeNotifier {
 
     try {
       final aiResponse = await _apiService.sendMessage(text);
-
       final aiMsg = Message(text: "", isUser: false, timestamp: DateTime.now());
       final key = await _box.add(aiMsg);
       notifyListeners();
-
       String currentText = "";
       for (int i = 0; i < aiResponse.length; i++) {
         await Future.delayed(const Duration(milliseconds: 30));
         currentText += aiResponse[i];
-        _box.put(key, Message( 
+
+        _box.put(key, Message(
           text: currentText,
           isUser: false,
           timestamp: DateTime.now(),
@@ -71,7 +69,7 @@ class ChatProvider extends ChangeNotifier {
         ],
       ),
     );
-
+    
     if (shouldClear == true) {
       await _box.clear();
       notifyListeners();
