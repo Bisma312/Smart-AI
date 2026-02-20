@@ -47,7 +47,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
             child: Text(
               "Smart AI Assistant",
               style: GoogleFonts.montserrat(
-                fontSize: 40,
+                fontSize: 39,
                 fontWeight: FontWeight.bold,
                 fontStyle: FontStyle.italic,
                 color: Colors.white,
